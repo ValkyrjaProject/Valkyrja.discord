@@ -1515,7 +1515,10 @@ namespace Valkyrja.modules
 				SocketGuildUser user = null;
 				if( !silent && (user = server.Guild.GetUser(userData.UserId)) != null )
 				{
-					await this.Client.SendPmSafe(user, string.Format(BanPmString, durationString.ToString(), server.Guild.Name, reason));
+					string pmString = server.Localisation.GetString("moderation_ban_pm", durationString.ToString(), server.Guild.Name, reason);
+					if( string.IsNullOrEmpty(pmString) )
+						pmString = string.Format(BanPmString, durationString.ToString(), server.Guild.Name, reason);
+					await this.Client.SendPmSafe(user, pmString);
 					await Task.Delay(500);
 				}
 
